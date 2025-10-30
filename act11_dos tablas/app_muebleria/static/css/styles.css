@@ -1,0 +1,374 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    line-height: 1.6;
+}
+
+.wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-header {
+    background: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-bottom: 1px solid #eee;
+}
+
+.main-header h1 a {
+    color: #4a5568;
+    text-decoration: none;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.main-nav a {
+    margin-left: 1.5rem;
+    color: #4a5568;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.main-nav a:hover {
+    color: #667eea;
+}
+
+.main-content {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.grid-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.card-img, .card-placeholder {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-placeholder {
+    background: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: #718096;
+}
+
+/* Iconos de placeholder específicos para mueblería */
+/* Aquí usaremos las clases para diferenciar */
+.card-placeholder.empleado::before {
+    content: "👤"; /* Icono para empleados */
+}
+.card-placeholder.sucursal::before {
+    content: "🏢"; /* Icono para sucursales */
+}
+
+
+.card h3 {
+    padding: 1rem;
+    font-size: 1.2rem;
+    color: #2d3748;
+}
+
+.card-text {
+    color: #718096;
+    font-size: 0.9rem;
+    padding: 0 1rem 0.5rem;
+}
+
+.detail-container {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    padding: 2rem;
+}
+
+.detail-banner {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    align-items: center;
+    flex-wrap: wrap; /* Para responsive */
+    justify-content: center; /* Centrar en móvil */
+}
+
+.detail-photo {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #e2e8f0;
+}
+
+.detail-placeholder {
+    width: 180px;
+    height: 180px;
+    background: #e2e8f0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: #718096;
+}
+/* Iconos de placeholder específicos para mueblería en detalles */
+.detail-placeholder.empleado::before {
+    content: "👤";
+}
+.detail-placeholder.sucursal::before {
+    content: "🏢";
+}
+
+
+.detail-info {
+    text-align: center; /* Centrar texto en móvil */
+}
+
+.detail-info h1 {
+    font-size: 2.5rem;
+    color: #2d3748;
+    margin-bottom: 0.5rem;
+}
+.detail-info h3 {
+    font-size: 1.5rem;
+    color: #4a5568;
+    margin-bottom: 1rem;
+}
+.detail-info p {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+.detail-info p strong {
+    color: #2d3748;
+}
+
+.detail-actions {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center; /* Centrar botones */
+    flex-wrap: wrap;
+}
+
+.form-styled {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    max-width: 600px;
+    margin: 2rem auto;
+}
+
+.form-styled p {
+    margin-bottom: 1.5rem;
+}
+
+.form-styled label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #4a5568;
+}
+
+.form-styled input[type="text"],
+.form-styled input[type="number"],
+.form-styled input[type="file"],
+.form-styled textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #cbd5e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-styled input[type="text"]:focus,
+.form-styled input[type="number"]:focus,
+.form-styled input[type="file"]:focus,
+.form-styled textarea:focus {
+    border-color: #667eea;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+.form-styled .actions {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+
+.btn {
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: #667eea;
+    color: white;
+}
+
+.btn-primary:hover { background: #5a67d8; }
+
+.btn-secondary {
+    background: #718096;
+    color: white;
+}
+
+.btn-secondary:hover { background: #4a5568; }
+
+.btn-danger {
+    background: #e53e3e;
+    color: white;
+}
+
+.btn-danger:hover { background: #c53030; }
+
+.main-footer {
+    text-align: center;
+    padding: 1.5rem;
+    background: white;
+    color: #718096;
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+.empty-message {
+    padding: 1rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    grid-column: 1 / -1; /* Ocupa todo el ancho en el grid */
+    text-align: center;
+    color: #718096;
+    font-style: italic;
+}
+
+/* Estilos Responsive */
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    .main-nav {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 0.5rem;
+    }
+    .main-nav a {
+        margin: 0;
+        padding: 0.5rem 0;
+        width: 90%;
+        text-align: center;
+        border-bottom: 1px solid #eee;
+    }
+    .main-nav a:last-child {
+        border-bottom: none;
+    }
+
+    .main-content {
+        padding: 1rem;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    .page-header h2 {
+        margin-bottom: 1rem;
+    }
+
+    .grid-list {
+        grid-template-columns: 1fr; /* Una columna en pantallas pequeñas */
+    }
+
+    .detail-banner {
+        flex-direction: column;
+        text-align: center;
+    }
+    .detail-info {
+        margin-top: 1rem;
+    }
+    .detail-actions {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .detail-actions .btn {
+        width: 100%;
+    }
+
+    .form-styled {
+        padding: 1rem;
+        margin: 1rem auto;
+    }
+    .form-styled .actions {
+        justify-content: center;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .form-styled .actions .btn {
+        width: 100%;
+    }
+}

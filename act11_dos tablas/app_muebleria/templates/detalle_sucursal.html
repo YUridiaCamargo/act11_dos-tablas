@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block titulo %}Sucursal {{ sucursal.num_sucursal }} | Mi Mueblería{% endblock %}
+{% block contenido %}
+<article class="detail-container">
+    <div class="detail-banner">
+        {% if sucursal.foto_sucursal %}
+        <img src="{{ sucursal.foto_sucursal.url }}" alt="Foto de la Sucursal {{ sucursal.num_sucursal }}" class="detail-photo">
+        {% else %}
+        <div class="detail-placeholder">🏢</div>
+        {% endif %}
+        <div class="detail-info">
+            <h1>Sucursal {{ sucursal.num_sucursal }}</h1>
+            <p><strong>ID Sucursal:</strong> {{ sucursal.id_sucursal }}</p>
+            <p><strong>Dirección:</strong> {{ sucursal.direccion }}</p>
+            <p><strong>Teléfono:</strong> {{ sucursal.telefono|default_if_none:"N/A" }}</p>
+            {# CAMBIO: Mostrar el nombre del empleado encargado #}
+            <p><strong>Encargado:</strong>
+                {% if sucursal.encargado %}
+                    <a href="{% url 'app_muebleria:detalle_empleado' sucursal.encargado.id %}">{{ sucursal.encargado.nombre }}</a>
+                {% else %}
+                    N/A
+                {% endif %}
+            </p>
+            <p><strong>Código Postal:</strong> {{ sucursal.codigo_postal|default_if_none:"N/A" }}</p>
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'app_muebleria:editar_sucursal' sucursal.id %}" class="btn btn-secondary">✏️ Editar</a>
+        <a href="{% url 'app_muebleria:borrar_sucursal' sucursal.id %}" class="btn btn-danger">🗑️ Borrar</a>
+    </div>
+</article>
+{% endblock %}

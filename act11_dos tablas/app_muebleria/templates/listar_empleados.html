@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block titulo %}Empleados | Mi Mueblería{% endblock %}
+{% block contenido %}
+<div class="page-header">
+    <h2>Empleados de la Mueblería</h2>
+    <a href="{% url 'app_muebleria:crear_empleado' %}" class="btn btn-primary">+ Agregar Empleado</a>
+</div>
+<ul class="grid-list">
+    {% for empleado in empleados %}
+    <li class="card">
+        <a href="{% url 'app_muebleria:detalle_empleado' empleado.id %}">
+            {% if empleado.foto_empleado %}
+            <img src="{{ empleado.foto_empleado.url }}" alt="Foto de {{ empleado.nombre }}" class="card-img">
+            {% else %}
+            <div class="card-placeholder">👤</div>
+            {% endif %}
+            <h3>{{ empleado.nombre }}</h3>
+            <p class="card-text">{{ empleado.cargo }}</p>
+            <p class="card-text">ID: {{ empleado.id_empleado }}</p>
+        </a>
+    </li>
+    {% empty %}
+    <li class="empty-message">No hay empleados registrados en la mueblería.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

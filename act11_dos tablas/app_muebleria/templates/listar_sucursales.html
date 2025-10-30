@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block titulo %}Sucursales | Mi Mueblería{% endblock %}
+{% block contenido %}
+<div class="page-header">
+    <h2>Nuestras Sucursales</h2>
+    <a href="{% url 'app_muebleria:crear_sucursal' %}" class="btn btn-primary">+ Agregar Sucursal</a>
+</div>
+<ul class="grid-list">
+    {% for sucursal in sucursales %}
+    <li class="card">
+        <a href="{% url 'app_muebleria:detalle_sucursal' sucursal.id %}">
+            {% if sucursal.foto_sucursal %}
+            <img src="{{ sucursal.foto_sucursal.url }}" alt="Foto de la Sucursal {{ sucursal.num_sucursal }}" class="card-img">
+            {% else %}
+            <div class="card-placeholder">🏢</div>
+            {% endif %}
+            <h3>Sucursal {{ sucursal.num_sucursal }}</h3>
+            <p class="card-text">{{ sucursal.direccion }}</p>
+            <p class="card-text">Encargado: {{ sucursal.encargado|default_if_none:"N/A" }}</p>
+        </a>
+    </li>
+    {% empty %}
+    <li class="empty-message">No hay sucursales registradas para la mueblería.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

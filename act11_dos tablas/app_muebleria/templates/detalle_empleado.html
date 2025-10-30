@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ empleado.nombre }} | Mi Mueblería{% endblock %}
+{% block contenido %}
+<article class="detail-container">
+    <div class="detail-banner">
+        {% if empleado.foto_empleado %}
+        <img src="{{ empleado.foto_empleado.url }}" alt="Foto de {{ empleado.nombre }}" class="detail-photo">
+        {% else %}
+        <div class="detail-placeholder">👤</div>
+        {% endif %}
+        <div class="detail-info">
+            <h1>{{ empleado.nombre }}</h1>
+            <h3>{{ empleado.cargo }}</h3>
+            <p><strong>ID Empleado:</strong> {{ empleado.id_empleado }}</p>
+            <p><strong>Edad:</strong> {{ empleado.edad }}</p>
+            <p><strong>Teléfono:</strong> {{ empleado.telefono|default_if_none:"N/A" }}</p>
+            <p><strong>Sueldo:</strong> ${{ empleado.sueldo }}</p>
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'app_muebleria:editar_empleado' empleado.id %}" class="btn btn-secondary">✏️ Editar</a>
+        <a href="{% url 'app_muebleria:borrar_empleado' empleado.id %}" class="btn btn-danger">🗑️ Borrar</a>
+    </div>
+</article>
+{% endblock %}
